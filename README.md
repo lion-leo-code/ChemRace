@@ -1,29 +1,61 @@
-<div align="center">
+# ChemRace
 
-# 🧪 ChemRace
-
-**Real-Time Chemistry Quiz Engine • Competitive Speed-Racing • Interactive Learning**
-
-[![React](https://img.shields.io/badge/react-18.0%2B-61DAFB.svg?style=flat-square&logo=react&logoColor=black)](https://reactjs.org)
-[![TypeScript](https://img.shields.io/badge/typescript-5.0%2B-3178C6.svg?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/tailwind-3.0%2B-06B6D4.svg?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Vite](https://img.shields.io/badge/vite-5.0%2B-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-
-*A fast-paced, competitive chemistry trivia and problem-solving game built to test reaction speed and conceptual mastery.*
-
-[Gameplay Architecture](#-architecture) • [Features](#-key-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started)
-
-</div>
+A real-time, asynchronous competitive web application designed to gamify complex chemistry concepts—such as reaction kinetics, electron transfer, and molecular mechanics—through high-speed, competency-based problem-solving.
 
 ---
 
-## ⚡ Overview
+## Overview
 
-**ChemRace** turns high-school and competitive chemistry revision into a high-stakes race against the clock. Instead of static flashcards, players advance along a live track by solving organic, inorganic, and physical chemistry prompts under strict time pressure—rewarding both accuracy and speed.
+Traditional chemistry revision relies heavily on static worksheets and passive memorization, creating friction when students need to practice multi-step analytical problems under time constraints. **ChemRace** bridges educational pedagogy with low-latency software engineering, transforming abstract chemical principles into a fast-paced, interactive race against the clock and peers.
+
+* **Development Scope:** ~25 hours of full-stack architecture, UI/UX design, and state-synchronization engineering.
+* **Core Focus:** Active recall, multi-step problem-solving under pressure, and visual reinforcement of abstract chemical structures.
 
 ---
 
-## 🏗️ Gameplay & State Architecture
+## Key Features
 
-ChemRace uses a reactive client-side game loop to synchronize countdown timers, streak multipliers, and track progression without input lag.
+### Real-Time Competitive Engine
+* **Asynchronous & Live Matchmaking:** Supports instant head-to-head and multi-player sessions where player progress updates dynamically on a shared race track.
+* **Time-Weighted Scoring:** Rewards both accuracy and speed, simulating the cognitive pacing required for competitive examinations.
+* **Live State Synchronization:** Uses persistent bi-directional communication to broadcast question states, streak multipliers, and leaderboard shifts with minimal latency.
+
+### Pedagogical & Quiz Architecture
+* **Dynamic Question Bank:** Procedurally serves categorized prompts covering reaction kinetics, stoichiometry, redox/electron transfer, and coordination chemistry.
+* **Competency-Based Progression:** Escalates question complexity dynamically based on consecutive correct answers, reinforcing multi-step reasoning rather than rote recall.
+* **Interactive Visual Feedback:** Renders clean structural cues and immediate post-round analytical breakdowns so players can pinpoint conceptual bottlenecks right after a match.
+
+### HUD-Inspired Minimalist Interface
+* **Dark-Mode First Design:** High-contrast, distraction-free UI engineered for rapid visual scanning during timed rounds.
+* **Responsive Telemetry:** Live progress bars, countdown timers, and streak indicators keep cognitive load focused strictly on problem-solving.
+
+---
+
+## Technical Architecture & Implementation
+
+| Layer | Technologies | Implementation Details |
+| :--- | :--- | :--- |
+| **Frontend** | HTML5, CSS3, JavaScript | Modular client-side state machine handling countdown timers, input validation, DOM updates, and responsive race-track animations. |
+| **Real-Time Transport** | WebSockets | Maintains persistent full-duplex connections between clients and the game server for sub-second score broadcasts and room state synchronization. |
+| **Backend & Logic** | Python | Manages room lifecycle, anti-cheat server-side answer verification, dynamic question-pool shuffling, and time-delta score calculations. |
+
+### How It Works Under the Hood
+1. **Room Initialization:** Players join or create a session instance; the Python backend initializes an isolated state object containing a randomized, difficulty-balanced question queue.
+2. **Event-Driven Game Loop:** When a round begins, the server emits a timestamped payload over WebSockets. Client-side JavaScript renders the prompt and starts a local visual timer while the server tracks authoritative timestamps.
+3. **Server-Side Validation:** Upon submission, answers are validated on the backend to prevent client-side tampering. Points are computed using a decay function based on response latency and active streak bonuses.
+4. **Broadcast & Reconciliation:** Updated positions are pushed immediately to all connected clients in the room, advancing player avatars along the race interface in real time.
+
+---
+
+## Getting Started
+
+### Prerequisites
+* Python 3.9+
+* Modern web browser with WebSocket support
+
+### Local Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-local-clone-url>
+   cd ChemRace
