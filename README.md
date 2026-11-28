@@ -1,4 +1,4 @@
-# ChemRace
+#🧪 ChemRace
 
 A real-time, asynchronous competitive web application designed to gamify complex chemistry concepts—such as reaction kinetics, electron transfer, and molecular mechanics—through high-speed, competency-based problem-solving.
 
