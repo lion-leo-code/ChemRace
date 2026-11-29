@@ -57,5 +57,5 @@ Traditional chemistry revision relies heavily on static worksheets and passive m
 
 1. **Clone the repository**
    ```bash
-   git clone <your-local-clone-url>
+   git clone https://github.com/lion-leo-code/ChemRace
    cd ChemRace
