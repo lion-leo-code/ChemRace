@@ -52,10 +52,3 @@ Traditional chemistry revision relies heavily on static worksheets and passive m
 ### Prerequisites
 * Python 3.9+
 * Modern web browser with WebSocket support
-
-### Local Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/lion-leo-code/ChemRace
-   cd ChemRace
